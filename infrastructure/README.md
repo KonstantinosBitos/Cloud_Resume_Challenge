@@ -19,7 +19,7 @@ The infrastructure deploys a serverless full-stack application on AWS:
 * **Frontend:**
     * **S3 Bucket:** Hosts the static website files (HTML, CSS, JS).
     * **CloudFront:** Content Delivery Network (CDN) for HTTPS encryption and global caching.
-    * **Route53:** DNS management for the custom domain (`konstantinos.space`).
+    * **Route53:** DNS management for the custom domain (`konstantinos.work`).
     * **ACM:** SSL/TLS Certificates for secure HTTPS connections.
 
 * **Backend:**

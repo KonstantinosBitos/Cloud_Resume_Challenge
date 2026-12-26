@@ -32,6 +32,11 @@ resource "aws_dynamodb_table_item" "init_total_count" {
   "views": {"N": "0"}
 }
 ITEM
+
+  # The Lambda updates this value, so never reset it to 0
+  lifecycle {
+    ignore_changes = [item]
+  }
 }
 
 resource "aws_dynamodb_table_item" "init_unique_count" {
@@ -44,6 +49,11 @@ resource "aws_dynamodb_table_item" "init_unique_count" {
   "views": {"N": "0"}
 }
 ITEM
+
+  # The Lambda updates this value, so never reset it to 0
+  lifecycle {
+    ignore_changes = [item]
+  }
 }
 
 # Extra DynamoDB Table (For Tracking Unique Visitor IPs)
