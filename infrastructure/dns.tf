@@ -1,11 +1,12 @@
 data "aws_route53_zone" "main" {
-  zone_id = "Z09949912KPMPC80TUMZZ" 
+  name         = var.domain_name
+  private_zone = false
 }
 
 # Create the SSL Certificate for the domain
 resource "aws_acm_certificate" "cert_v2" {
   provider          = aws.us_east_1 # CloudFront requires certs in us-east-1
-  domain_name       = "konstantinos.space"
+  domain_name       = var.domain_name
   validation_method = "DNS"
 
   lifecycle {
@@ -43,7 +44,7 @@ resource "aws_acm_certificate_validation" "cert_valid_v2" {
 # Point the domain to the CloudFront Distribution
 resource "aws_route53_record" "website_alias_v2" {
   zone_id = data.aws_route53_zone.main.zone_id
-  name    = "konstantinos.space"
+  name    = var.domain_name
   type    = "A"
 
   alias {

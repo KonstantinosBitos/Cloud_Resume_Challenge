@@ -30,12 +30,12 @@ resource "aws_cloudfront_distribution" "cf_dist_v2" {
     origin_access_control_id = aws_cloudfront_origin_access_control.cf_s3_oac_v2.id
   }
 
-  # Swap between the v2.konstantinos.space and konstantinos.space domains for testing
-  aliases = ["konstantinos.space"]
+  # Set the domain in variables.tf
+  aliases = [var.domain_name]
 
-  # Reference the certificate 
+  # Use the certificate only after it has been validated
   viewer_certificate {
-    acm_certificate_arn      = aws_acm_certificate.cert_v2.arn
+    acm_certificate_arn      = aws_acm_certificate_validation.cert_valid_v2.certificate_arn
     ssl_support_method       = "sni-only"
     minimum_protocol_version = "TLSv1.2_2021"
   }
