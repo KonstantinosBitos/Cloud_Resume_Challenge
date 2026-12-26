@@ -6,7 +6,7 @@ This project transforms a traditional resume into a serverless web application h
 
 ## Quick Links
 
-* **Live Website:** [konstantinos.space](https://konstantinos.space)
+* **Live Website:** [konstantinos.work](https://konstantinos.work)
 * **Blog Post:** [Medium Article](https://medium.com/codex/my-journey-completing-the-cloud-resume-challenge-71e885564039)
 
 ## Architecture
